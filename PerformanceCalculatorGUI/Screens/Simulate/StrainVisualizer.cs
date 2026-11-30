@@ -234,7 +234,7 @@ namespace PerformanceCalculatorGUI.Screens.Simulate
 
             for (int i = 0; i < nBars; i++)
             {
-                var strainTime = TimeSpan.FromMilliseconds(TimeUntilFirstStrain.Value + lastStrainTime * i / nBars);
+                var strainTime = TimeSpan.FromMilliseconds(TimeUntilFirstStrain.Value * ((double)(nBars - i) / nBars) + lastStrainTime * i / nBars);
                 string tooltipText = $"~{strainTime:mm\\:ss\\.ff}";
                 tooltipList.Add(tooltipText);
             }

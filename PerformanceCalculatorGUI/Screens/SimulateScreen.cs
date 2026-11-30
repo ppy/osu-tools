@@ -855,6 +855,9 @@ namespace PerformanceCalculatorGUI.Screens
 
             try
             {
+                if (working.Beatmap?.HitObjects.Count > 1)
+                    strainVisualizer.TimeUntilFirstStrain.Value = (int)working.Beatmap.HitObjects[1].StartTime;
+
                 var rulesetInstance = ruleset.Value.CreateInstance();
                 var extendedDifficultyCalculator = RulesetHelper.GetExtendedDifficultyCalculator(ruleset.Value, working);
                 performanceCalculator = rulesetInstance.CreatePerformanceCalculator();
@@ -870,9 +873,6 @@ namespace PerformanceCalculatorGUI.Screens
                 resetBeatmap();
                 return;
             }
-
-            if (working.Beatmap?.HitObjects.Count > 1)
-                strainVisualizer.TimeUntilFirstStrain.Value = (int)working.Beatmap.HitObjects[1].StartTime;
         }
 
         private void debouncedCalculatePerformance()
