@@ -17,6 +17,7 @@ using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Overlays;
 using osu.Game.Rulesets.Difficulty;
+using osu.Game.Rulesets.Difficulty.Preprocessing;
 using osu.Game.Rulesets.Difficulty.Skills;
 using osu.Game.Screens.Edit.Compose.Components.Timeline;
 using osuTK;
@@ -29,8 +30,6 @@ namespace PerformanceCalculatorGUI.Screens.Simulate
     public partial class StrainVisualizer : Container
     {
         private readonly List<Bindable<bool>> graphToggles = new List<Bindable<bool>>();
-
-        public readonly Bindable<int> TimeUntilFirstStrain = new Bindable<int>();
 
         private ZoomableScrollContainer graphsContainer = null!;
         private FillFlowContainer legendContainer = null!;
@@ -71,8 +70,9 @@ namespace PerformanceCalculatorGUI.Screens.Simulate
 
             graphAlpha = Math.Min(1.5f / skills.Length, 0.9f);
             var strainLists = getStrainLists(skills);
+            var difficultyHitObjects = extendedDifficultyCalculator.GetDifficultyHitObjects();
             addStrainBars(skills, strainLists);
-            addTooltipBars(strainLists);
+            addTooltipBars(strainLists, difficultyHitObjects);
 
             var oldSkills = (val.OldValue as IExtendedDifficultyCalculator)?.GetSkills();
 
@@ -226,15 +226,16 @@ namespace PerformanceCalculatorGUI.Screens.Simulate
             });
         }
 
-        private void addTooltipBars(List<Strain[]> strainLists, int nBars = 1000)
+        private void addTooltipBars(List<Strain[]> strainLists, DifficultyHitObject[] difficultyHitObjects, int nBars = 1000)
         {
+            double firstStrainTime = difficultyHitObjects.First().StartTime;
             double lastStrainTime = strainLists.SelectMany(x => x).MaxBy(x => x.StartTime)!.StartTime;
 
             var tooltipList = new List<string>();
 
             for (int i = 0; i < nBars; i++)
             {
-                var strainTime = TimeSpan.FromMilliseconds(TimeUntilFirstStrain.Value * ((double)(nBars - i) / nBars) + lastStrainTime * i / nBars);
+                var strainTime = TimeSpan.FromMilliseconds(firstStrainTime * ((double)(nBars - i) / nBars) + lastStrainTime * i / nBars);
                 string tooltipText = $"~{strainTime:mm\\:ss\\.ff}";
                 tooltipList.Add(tooltipText);
             }
