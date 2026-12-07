@@ -494,7 +494,7 @@ namespace PerformanceCalculatorGUI.Components
             {
                 Action = () =>
                 {
-                    sceneManager.SwitchToSimulate(score.Score.Beatmap.OnlineID, (ulong)score.Score.OnlineID);
+                    sceneManager.SwitchToSimulate(score.Score.Beatmap!.OnlineID, (ulong)score.Score.OnlineID);
                 };
 
                 Child = new FillFlowContainer
