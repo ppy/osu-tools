@@ -405,11 +405,11 @@ namespace PerformanceCalculatorGUI.Screens
                     var filteredPlays = new List<ExtendedScore>();
 
                     // List of all beatmap IDs in plays without duplicates
-                    var beatmapIDs = plays.Select(x => x.SoloScore.BeatmapID).Distinct().ToList();
+                    var beatmapIDs = plays.Select(x => x.Score.Beatmap?.OnlineID).Distinct().ToList();
 
-                    foreach (int id in beatmapIDs)
+                    foreach (int? id in beatmapIDs)
                     {
-                        var bestPlayOnBeatmap = plays.Where(x => x.SoloScore.BeatmapID == id).OrderByDescending(x => x.PerformanceAttributes?.Total).First();
+                        var bestPlayOnBeatmap = plays.Where(x => x.Score.Beatmap?.OnlineID == id).OrderByDescending(x => x.PerformanceAttributes?.Total).First();
                         filteredPlays.Add(bestPlayOnBeatmap);
                     }
 
