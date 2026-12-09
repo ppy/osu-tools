@@ -168,9 +168,7 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
                         RelativeSizeAxes = Axes.X,
                         Alpha = 0.5f
                     },
-                    new ObjectInspectorDifficultyValue("Travel Time", hitObject.TravelTime),
                     new ObjectInspectorDifficultyValue("Lazy Travel Time", hitObject.LazyTravelTime),
-                    new ObjectInspectorDifficultyValue("Travel Distance", hitObject.TravelDistance),
                     new ObjectInspectorDifficultyValue("Lazy Travel Distance", hitObject.LazyTravelDistance)
                 });
 
