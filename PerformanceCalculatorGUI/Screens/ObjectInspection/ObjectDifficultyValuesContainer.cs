@@ -137,7 +137,7 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
                 new ObjectInspectorDifficultyValue("Delta Time", hitObject.DeltaTime),
                 new ObjectInspectorDifficultyValue("Adjusted Delta Time", hitObject.AdjustedDeltaTime),
                 new ObjectInspectorDifficultyValue("Last Obj End Delta Time", hitObject.LastObjectEndDeltaTime),
-                new ObjectInspectorDifficultyValue("Doubletap Feasibility", hitObject.CalculateDoubleTapFeasibility((OsuDifficultyHitObject)hitObject.Next())),
+                new ObjectInspectorDifficultyValue("Doubletap Feasibility", hitObject.CalculateDoubleTapFeasibility((OsuDifficultyHitObject?)hitObject.Next())),
                 new ObjectInspectorDifficultyValue("Jump Distance", hitObject.JumpDistance),
                 new ObjectInspectorDifficultyValue("Lazy Jump Dist", hitObject.LazyJumpDistance),
                 new ObjectInspectorDifficultyValue("Min Jump Dist", hitObject.MinimumJumpDistance),
@@ -159,15 +159,9 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
 
             if (hitObject.BaseObject is Slider)
             {
-                flowContainer.AddRange(new Drawable[]
+                flowContainer.AddRange(new[]
                 {
-                    new Box
-                    {
-                        Name = "Separator",
-                        Height = 1,
-                        RelativeSizeAxes = Axes.X,
-                        Alpha = 0.5f
-                    },
+                    separator(),
                     new ObjectInspectorDifficultyValue("Lazy Travel Time", hitObject.LazyTravelTime),
                     new ObjectInspectorDifficultyValue("Lazy Travel Distance", hitObject.LazyTravelDistance)
                 });
@@ -178,15 +172,9 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
 
             if (hitObject.BaseObject is Spinner spinner)
             {
-                flowContainer.AddRange(new Drawable[]
+                flowContainer.AddRange(new[]
                 {
-                    new Box
-                    {
-                        Name = "Separator",
-                        Height = 1,
-                        RelativeSizeAxes = Axes.X,
-                        Alpha = 0.5f
-                    },
+                    separator(),
                     new ObjectInspectorDifficultyValue("Spins Required", spinner.SpinsRequired),
                     new ObjectInspectorDifficultyValue("Spins Required (full)", spinner.SpinsRequiredForBonus),
                     new ObjectInspectorDifficultyValue("Clear RPS", IBeatmapDifficultyInfo.DifficultyRange(hitObject.OverallDifficulty, Spinner.CLEAR_RPM_RANGE) / 60),
@@ -227,9 +215,24 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
                 new ObjectInspectorDifficultyValue("Player Position", hitObject.PlayerPosition),
                 new ObjectInspectorDifficultyValue("Last Player Position", hitObject.LastPlayerPosition),
                 new ObjectInspectorDifficultyValue("Distance Moved", hitObject.DistanceMoved),
-                new ObjectInspectorDifficultyValue("Exact Distance Moved", hitObject.ExactDistanceMoved),
+                new ObjectInspectorDifficultyValue("Movement Direction", hitObject.MovementDirection.ToString()),
+
                 new ObjectInspectorDifficultyValue("Movement Difficulty", MovementEvaluator.EvaluateDifficultyOf(hitObject)),
+
+                separator(),
+                new ObjectInspectorDifficultyValue("Flow: Index", hitObject.Flow.Index),
+                new ObjectInspectorDifficultyValue("Flow: Distance Moved", hitObject.Flow.DistanceMoved),
+                new ObjectInspectorDifficultyValue("Flow: Strain Time", hitObject.Flow.StrainTime),
+                new ObjectInspectorDifficultyValue("Flow: Movement Direction", hitObject.Flow.MovementDirection.ToString()),
             });
         }
+
+        private Drawable separator() => new Box
+        {
+            Name = "Separator",
+            Height = 1,
+            RelativeSizeAxes = Axes.X,
+            Alpha = 0.5f
+        };
     }
 }
