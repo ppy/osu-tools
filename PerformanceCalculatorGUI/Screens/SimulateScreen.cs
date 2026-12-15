@@ -129,7 +129,6 @@ namespace PerformanceCalculatorGUI.Screens
         private ulong? queuedScore;
 
         private const int file_selection_container_height = 40;
-        private const int map_title_container_height = 40;
         private const float mod_selection_container_scale = 0.7f;
 
         public SimulateScreen()
@@ -385,7 +384,7 @@ namespace PerformanceCalculatorGUI.Screens
                         RelativeSizeAxes = Axes.Both,
                         ColumnDimensions = new[] { new Dimension() },
                         RowDimensions = new[]
-                            { new Dimension(GridSizeMode.Absolute, file_selection_container_height), new Dimension(GridSizeMode.Absolute, map_title_container_height), new Dimension() },
+                            { new Dimension(GridSizeMode.Absolute, file_selection_container_height), new Dimension(GridSizeMode.AutoSize), new Dimension() },
                         Content = new[]
                         {
                             new Drawable[]
@@ -442,7 +441,8 @@ namespace PerformanceCalculatorGUI.Screens
                                 beatmapTitle = new Container
                                 {
                                     Name = "Beatmap title",
-                                    RelativeSizeAxes = Axes.Both
+                                    RelativeSizeAxes = Axes.X,
+                                    AutoSizeAxes = Axes.Y
                                 }
                             },
                             new Drawable[]
