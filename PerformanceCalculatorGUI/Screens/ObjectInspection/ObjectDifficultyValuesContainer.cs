@@ -26,6 +26,7 @@ using osu.Game.Rulesets.Osu.Objects;
 using osu.Game.Rulesets.Taiko.Difficulty.Evaluators;
 using osu.Game.Rulesets.Taiko.Difficulty.Preprocessing;
 using osu.Game.Rulesets.Taiko.Objects;
+using osu.Game.Screens.Edit;
 using osuTK;
 
 namespace PerformanceCalculatorGUI.Screens.ObjectInspection
@@ -37,6 +38,9 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
 
         [Resolved]
         private Track track { get; set; } = null!;
+
+        [Resolved]
+        private EditorBeatmap beatmap { get; set; } = null!;
 
         private SpriteText hitObjectTypeText = null!;
 
@@ -217,7 +221,7 @@ namespace PerformanceCalculatorGUI.Screens.ObjectInspection
                 new ObjectInspectorDifficultyValue("Distance Moved", hitObject.DistanceMoved),
                 new ObjectInspectorDifficultyValue("Movement Direction", hitObject.MovementDirection.ToString()),
 
-                new ObjectInspectorDifficultyValue("Movement Difficulty", MovementEvaluator.EvaluateDifficultyOf(hitObject)),
+                new ObjectInspectorDifficultyValue("Movement Difficulty", MovementEvaluator.EvaluateDifficultyOf(hitObject, beatmap.Difficulty.CircleSize)),
 
                 separator(),
                 new ObjectInspectorDifficultyValue("Flow: Index", hitObject.Flow.Index),
