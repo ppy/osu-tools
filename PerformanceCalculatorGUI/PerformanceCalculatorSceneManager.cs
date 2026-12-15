@@ -25,8 +25,9 @@ namespace PerformanceCalculatorGUI
     public partial class PerformanceCalculatorSceneManager : CompositeDrawable
     {
         private ScreenStack screenStack = null!;
-
         private ToolbarRulesetSelector rulesetSelector = null!;
+
+        public IScreen CurrentScreen => screenStack.CurrentScreen;
 
         public const float CONTROL_AREA_HEIGHT = 45;
 
